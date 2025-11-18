@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link as ScrollLink } from 'react-scroll'
 import './App.css'
 
 const tickerData = [
@@ -131,6 +132,7 @@ function App() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [formErrors, setFormErrors] = useState({})
   const [formStatus, setFormStatus] = useState({ loading: false, success: null, error: null })
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const validateForm = () => {
     const errors = {}
@@ -192,14 +194,40 @@ function App() {
           <span className="dot" />
           <p>Harsh Doshi</p>
         </div>
-        <div className="nav-links">
-          <a href="#signals">Insights</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#contact" className="nav-btn">
+        <button className="nav-toggle" onClick={() => setMenuOpen((prev) => !prev)} aria-label="Toggle navigation">
+          <span />
+          <span />
+          <span />
+        </button>
+        <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+          {['signals', 'experience', 'projects', 'leadership'].map((section) => (
+            <ScrollLink
+              key={section}
+              to={section}
+              smooth
+              duration={600}
+              offset={-80}
+              onClick={() => setMenuOpen(false)}
+            >
+              {section === 'signals'
+                ? 'Insights'
+                : section === 'experience'
+                ? 'Experience'
+                : section === 'projects'
+                ? 'Projects'
+                : 'Leadership'}
+            </ScrollLink>
+          ))}
+          <ScrollLink
+            to="contact"
+            smooth
+            duration={600}
+            offset={-60}
+            className="nav-btn"
+            onClick={() => setMenuOpen(false)}
+          >
             Contact
-          </a>
+          </ScrollLink>
         </div>
       </nav>
 
@@ -212,9 +240,9 @@ function App() {
             that founders, investors, and students can act on.
           </p>
           <div className="hero-cta">
-            <a className="primary-btn" href="#projects">
+            <ScrollLink className="primary-btn" to="projects" smooth duration={600} offset={-70}>
               View Work
-            </a>
+            </ScrollLink>
             <a className="secondary-btn" href="mailto:harsh12hdoshi@gmail.com">
               Email Me
             </a>
